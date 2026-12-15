@@ -15,12 +15,9 @@ for plugin in AntiSpawnKill afk_manager_1-8-3 automatic_knife_duel gungame kille
 done
 cd -
 
-# CSDM 2.0
-wget -O csdm-2.0.zip https://forums.alliedmods.net/attachment.php?attachmentid=4292
-unzip csdm-2.0.zip
-cp -r csdm-2.0/* serverfiles/cstrike/addons/amxmodx/
-rm -rf csdm-2.0*
-
-# CSDM 2.1
-#wget http://www.bailopan.net/csdm/files/csdm-2.1.2.zip
-#unzip csdm-2.1.2.zip -d serverfiles/cstrike/
+# CSDM 2.1.2
+wget https://www.bailopan.net/csdm/files/csdm-2.1.2.zip
+unzip csdm-2.1.2.zip -d serverfiles/cstrike
+# GunGame only uses the spawn presets; keep CSDM plugins disabled.
+mv serverfiles/cstrike/addons/amxmodx/configs/plugins-csdm.ini serverfiles/cstrike/addons/amxmodx/configs/disabled-csdm.ini
+rm csdm-2.1.2.zip

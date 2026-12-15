@@ -24,7 +24,7 @@ services:
       GG_ENABLED: "0"
 
   mysql:
-    image: mysql
+    image: mysql:5.7
     container_name: mysql
     restart: always
     command:

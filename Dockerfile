@@ -1,16 +1,17 @@
-FROM debian:bullseye
+FROM debian:bookworm
 MAINTAINER Petr Bartunek <petr.bartunek@firma.seznam.cz>
 
 # Dependencies
 RUN dpkg --add-architecture i386 && \
-    apt-get update -y && apt-get upgrade -y && \
-    apt-get install -y net-tools \
+    apt-get update && \
+    DEBIAN_FRONTEND=noninteractive apt-get install -y net-tools \
         curl wget less procps file tar bzip2 gzip unzip bsdmainutils iproute2 dnsutils python3 util-linux default-mysql-client \
-        ca-certificates binutils bc jq tmux netcat cpio xz-utils lib32gcc-s1 lib32stdc++6 libsdl2-2.0-0:i386 && \
+        ca-certificates binutils bc jq tmux netcat-openbsd cpio xz-utils distro-info pigz uuid-runtime \
+        lib32gcc-s1 lib32stdc++6 libsdl2-2.0-0:i386 && \
     apt-get clean && apt-get auto-clean && rm -rf /var/lib/apt/lists/*
 
-# User
-RUN groupadd -r linuxGSM && adduser --ingroup linuxGSM csserver
+# User (nginx needs traversal access to the shared home directory)
+RUN groupadd -r linuxGSM && adduser --disabled-password --gecos "" --ingroup linuxGSM csserver && chmod o+x /home/csserver
 WORKDIR /home/csserver
 USER csserver
 
