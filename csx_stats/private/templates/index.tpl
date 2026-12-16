@@ -46,12 +46,14 @@
 					<span class="flag-icon flag-icon-{{record.country}}"></span>
 				</td>
 				<td>
+					{% if record.steam_data %}
 					<a href="{{record.steam_data.profileurl}}" target="_blank" ><img src="{{record.steam_data.avatar}}"></a>
+					{% endif %}
 				</td>
 				<td>
 					<form method="post" name="user_rank" action="user_detail.php">
 						<input type="hidden" name="auth_id" value="{{ record.auth_id }}" />
-						{% if record.name|trim matches '#^(\[[A-Z][A-Z]\])?.*(Player)$#' or record.name|trim matches '#^(\(\d\))?Player$#'%}
+						{% if record.steam_data.personaname and (record.name|trim matches '#^(\[[A-Z][A-Z]\])?.*(Player)$#' or record.name|trim matches '#^(\(\d\))?Player$#') %}
 							<a href="#" onclick="javascript:user_rank[{{ loop.index0 }}].submit()">{{ record.steam_data.personaname }}</a>
 						{% else %}
 							<a href="#" onclick="javascript:user_rank[{{ loop.index0 }}].submit()">{{ record.name }}</a>

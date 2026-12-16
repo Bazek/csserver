@@ -1,5 +1,13 @@
 #!/bin/bash -e
 
+# Reunion disables hashing for salts starting with 0 and truncates beyond 63 characters.
+if [[ ! "${REUNION_SALT:-}" =~ ^[A-Za-z1-9_-][A-Za-z0-9_-]{15,62}$ ]]; then
+    echo "REUNION_SALT must be 16-63 ASCII letters, digits, '_' or '-', and must not start with '0'." >&2
+    exit 1
+fi
+chmod 600 serverfiles/reunion.cfg
+sed -i "s/__REUNION_SALT__/$REUNION_SALT/g" serverfiles/reunion.cfg
+
 # Public IP
 MY_PUBLIC_IP=$(dig +short myip.opendns.com @resolver1.opendns.com)
 sed s/__MY_PUBLIC_IP__/$MY_PUBLIC_IP/g -i serverfiles/cstrike/motd.txt serverfiles/cstrike/csserver.cfg

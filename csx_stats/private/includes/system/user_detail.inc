@@ -36,7 +36,7 @@ class UserDetail extends PageMainForm
 
 			$steam_link = $this->get_user_steam_link($auth_id);
 
-			$s 			= new SteamID($auth_id);
+			$s 			= $this->get_steam_id($auth_id);
 	
 			echo $this->twig->render('user_detail.tpl',  
 				[
@@ -45,7 +45,7 @@ class UserDetail extends PageMainForm
 					'team' 		=> $team_sc,
 					'wstats'	=> $wstats_sc,
 					'hitimg'	=> $hit_mk,
-					'steam'		=> $steam_link[$s->ConvertToUInt64()],
+					'steam'		=> $s !== null ? ($steam_link[$s->ConvertToUInt64()] ?? null) : null,
 				]
 			);
 		} else

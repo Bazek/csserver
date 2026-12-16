@@ -12,6 +12,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        REUNION_SALT: "${REUNION_SALT:-}"
     image: csserver
     container_name: csserver
     restart: always

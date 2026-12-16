@@ -32,8 +32,12 @@ $(function() {
 			<div class="card-header">Player Infomation.</div>
 			<div class="card-body">
 				<h4 class="card-title">
+					{% if steam %}
 					<img src="{{steam.avatar}}" width="30px" height="30px">
 					<a href="{{steam.profileurl}}" target="_blank" >{{ info.name }}</a>
+					{% else %}
+					{{ info.name }}
+					{% endif %}
 				</h4>
 				<div class="row">
 				<div class="card border-light mb-3" style="min-width:10rem; max-width: 10rem;">

@@ -33,18 +33,30 @@ class PageMainForm extends PageMain
 			$dataset['kdrate']		= $dataset['csx_kills'];
 	}
 
+	protected function get_steam_id($auth_id)
+	{
+		// Reunion assigns VALVE_ IDs to non-Steam players, not Steam accounts.
+		if (preg_match('/^STEAM_[01]:[01]:[0-9]{1,10}$/', $auth_id) !== 1)
+			return null;
+
+		return new SteamID($auth_id);
+	}
+
 	protected function get_user_steam_link($auth_ids = '')
 	{
 		$ids = explode(',', $auth_ids);
 		$auth_ids = '';
 		foreach($ids as $auth_id)
 		{
-			if (isset($auth_id) && $auth_id !== '')
+			$s = $this->get_steam_id($auth_id);
+			if ($s !== null)
 			{
-				$s = new SteamID($auth_id);
 				$auth_ids .= $s->ConvertToUInt64().',';
 			}
 		}
+
+		if ($auth_ids === '')
+			return array();
 
 		// Need Your Steam API key
 		$WebAPIKey = STEAM_API_KEY;

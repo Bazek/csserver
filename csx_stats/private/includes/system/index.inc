@@ -94,13 +94,12 @@ class Index extends PageMainForm
 		{
 			if ($stats_rec[$i]['auth_id'] !== 'BOT')
 			{
-				$s = new SteamID($stats_rec[$i]['auth_id']);
-				$auth_id = $s->ConvertToUInt64();
-				if (isset($steam_data[$auth_id]))
+				$s = $this->get_steam_id($stats_rec[$i]['auth_id']);
+				if ($s !== null && isset($steam_data[$s->ConvertToUInt64()]))
 				{
-					$stats_rec[$i]['steam_data'] = $steam_data[$auth_id]; 
-					$stats_rec[$i]['country'] = strtolower($info_array[$stats_rec[$i]['auth_id']]['geoip_code2']);
+					$stats_rec[$i]['steam_data'] = $steam_data[$s->ConvertToUInt64()];
 				}
+				$stats_rec[$i]['country'] = strtolower($info_array[$stats_rec[$i]['auth_id']]['geoip_code2']);
 
 				$stats_rec[$i]['csx_rank'] = $i + 1;
 				$this->calculate_rate($stats_rec[$i], $info_array[$stats_rec[$i]['auth_id']]);
