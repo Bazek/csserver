@@ -13,11 +13,17 @@ MY_PUBLIC_IP=$(dig +short myip.opendns.com @resolver1.opendns.com)
 sed s/__MY_PUBLIC_IP__/$MY_PUBLIC_IP/g -i serverfiles/cstrike/motd.txt serverfiles/cstrike/csserver.cfg
 
 # Maps
-ls serverfiles/cstrike/maps/ -1 | grep .bsp | sed s/.bsp//g > serverfiles/cstrike/addons/amxmodx/configs/maps.ini
+bash ./generate-maplists.sh serverfiles/cstrike
+{
+    echo "// maplist: all"
+    sed '/^;/d' serverfiles/cstrike/addons/amxmodx/configs/maplists/all.ini
+} > serverfiles/cstrike/mapcycle.txt
+# Stock mapchooser and mapsmenu fall back to mapcyclefile when maps.ini is absent.
+rm -f serverfiles/cstrike/addons/amxmodx/configs/maps.ini
 
 # Plugins
 cd serverfiles/cstrike/addons/amxmodx/scripting
-for plugin in AntiSpawnKill afk_manager_1-8-3 automatic_knife_duel gungame killer_view psd rememberthescore round_startmoney spec_hud_info ; do
+for plugin in AntiSpawnKill afk_manager_1-8-3 automatic_knife_duel gungame killer_view maplists psd rememberthescore round_startmoney spec_hud_info ; do
     ./amxxpc $plugin.sma -o../plugins/$plugin.amxx
     echo $plugin.amxx >> ../configs/plugins.ini
 done

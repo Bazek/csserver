@@ -24,6 +24,7 @@ COPY --chown=csserver:linuxGSM cstrike /home/csserver/serverfiles/cstrike
 # Keep the private ID salt outside nginx's FastDL root (cstrike).
 COPY --chown=csserver:linuxGSM reunion.cfg /home/csserver/serverfiles/reunion.cfg
 COPY --chown=csserver:linuxGSM configure.sh /home/csserver/configure.sh
+COPY --chown=csserver:linuxGSM generate-maplists.sh /home/csserver/generate-maplists.sh
 ARG REUNION_SALT
 RUN ./configure.sh
 
