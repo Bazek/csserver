@@ -45,7 +45,7 @@ services:
       context: .
       dockerfile: Dockerfile.php
       args:
-        STEAM_API_KEY: "__STEAM_API_KEY__"
+        STEAM_API_KEY: "${STEAM_API_KEY:-}"
     image: php-fpm-alpine
     container_name: php
     restart: always
